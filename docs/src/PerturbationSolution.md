@@ -354,6 +354,21 @@ Outputs:
 
 ---
 
+## Portfolio choice (Devereux and Sutherland)
+
+`solve_portfolio_choice` computes the zero-order portfolios of heterogeneous households between a risky and a safe asset in the one-asset model, following Devereux and Sutherland (2011) on the state-space solution. The linearized model is solved once, with all liquid wealth earning the realized risky return. A portfolio that deviates from this benchmark only redistributes wealth across households on impact of a shock, in proportion to the surprise in the excess return. It therefore leaves `State2Control` and `LOMstate` unchanged and only alters the impact of the shocks on the wealth distribution. The portfolios follow from a linear system that equalizes the covariance of marginal utility with the excess return across households; optional bounds on the risky holdings are handled by an active-set iteration.
+
+The returned `shock_impact` matrix replaces the selection of the shock states as the impact matrix of the innovations, e.g. in `compute_irfs_portfolio`. As no truncation horizon is involved, the solution is also valid for highly persistent shocks. The example `examples/ks1997_portfolio` applies the method to a Krusell and Smith (1997)-type economy.
+
+```@docs
+BASEforHANK.PerturbationSolution.solve_portfolio_choice
+BASEforHANK.PerturbationSolution.portfolio_system
+BASEforHANK.PerturbationSolution.compute_irfs_portfolio
+BASEforHANK.PerturbationSolution.PortfolioResults
+```
+
+---
+
 ## References
 
 [^Klein]: Paul Klein (2000), *Using the generalized Schur form to solve a multivariate linear rational expectations model*, Journal of Economic Dynamics and Control.

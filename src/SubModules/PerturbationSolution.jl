@@ -35,7 +35,11 @@ export LinearSolution,
     unpack_perturbed_distributions,
     unpack_perturbed_valuefunctions,
     compute_derivatives,
-    SolveSylvester
+    SolveSylvester,
+    solve_portfolio_choice,
+    portfolio_system,
+    compute_irfs_portfolio,
+    PortfolioResults
 
 if !isdefined(Main, :paths)
     include("../../examples/baseline/Model/input_aggregate_names.jl")
@@ -55,6 +59,7 @@ include("PerturbationSolution/model_reduction.jl")
 include("PerturbationSolution/pack_distributions.jl")
 include("PerturbationSolution/compute_derivatives.jl")
 include("PerturbationSolution/SolveSylvester.jl")
+include("PerturbationSolution/portfolio_choice.jl")
 
 # Documentation mode: if paths to model are not defined, the code will use the baseline example, or here, directly the template functions.
 if !isdefined(Main, :paths)

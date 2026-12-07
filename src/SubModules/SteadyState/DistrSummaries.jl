@@ -308,9 +308,14 @@ sum to 1.
 """
 function get_sdlogy(distr, gross_income, n_par)
 
-    # get all, but last dimension
-    Yidio = get_all_but_last_dim(gross_income[1])
-    distr_aux = get_all_but_last_dim(cdf_to_pdf(get_joint_CDF(distr)))
+    # get all, but last dimension (the entrepreneur state, if there is one)
+    if n_par.entrepreneur
+        Yidio = get_all_but_last_dim(gross_income[1])
+        distr_aux = get_all_but_last_dim(cdf_to_pdf(get_joint_CDF(distr)))
+    else
+        Yidio = gross_income[1]
+        distr_aux = cdf_to_pdf(get_joint_CDF(distr))
+    end
 
     IX = sortperm(Yidio[:])
     Yidio = Yidio[IX]

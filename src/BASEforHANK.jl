@@ -70,6 +70,8 @@ export compute_steadystate,
     find_field_with_value
 
 # Own functions to export: computations and plotting
+export solve_portfolio_choice, portfolio_system, compute_irfs_portfolio, PortfolioResults
+
 export compute_irfs,
     compute_vardecomp,
     compute_vardecomp_bcfreq,

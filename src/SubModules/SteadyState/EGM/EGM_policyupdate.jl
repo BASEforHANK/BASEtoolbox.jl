@@ -752,12 +752,14 @@ function interpolate_policies_to_fixed!(
 
             # Check for binding borrowing constraints
             bcpol = pf.b_tilde_n[1, jj]
+            # In the one-asset model, rental income has a singleton first dimension (nk = 1)
+            n_rental_inc_jj = n_rental_inc[1, jj]
             for bb = 1:nb
                 if grid_b[bb] < bcpol
                     pf.x_n_star[bb, jj] =
                         (
                             net_labor_union_inc[bb, jj] +
-                            n_rental_inc[bb, jj] +
+                            n_rental_inc_jj +
                             liquid_asset_inc[bb, jj] - grid_b[1]
                         ) / (1 + (Tc - 1))
                     pf.b_n_star[bb, jj] = grid_b[1]

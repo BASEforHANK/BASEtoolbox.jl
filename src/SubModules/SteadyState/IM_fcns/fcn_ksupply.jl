@@ -607,7 +607,27 @@ function find_ss_distribution(
     ## Stationary distribution ------------------------------------------------------------
 
     # Calculate left-hand unit eigenvector of Γ' using eigsolve from KrylovKit
-    aux = real.(eigsolve(transition_matrices.Γ', distr_guess[:], 1)[2][1])
+    eig_vals, eig_vecs, eig_info = eigsolve(transition_matrices.Γ', distr_guess[:], 1)
+    aux = real.(eig_vecs[1])
+    aux ./= sum(aux)
+
+    # Check that the Krylov iteration delivered the stationary distribution. It can fail, or
+    # return an eigenvector that does not belong to the unit eigenvalue, if the distribution
+    # mixes very slowly (β * R close to one). In that case, solve (Γ' - I) * distr = 0
+    # with sum(distr) = 1 directly.
+    krylov_ok =
+        eig_info.converged >= 1 &&
+        abs(eig_vals[1] - 1.0) < 1e-8 &&
+        maximum(abs, transition_matrices.Γ' * aux .- aux) < 1e-10 &&
+        minimum(aux) > -1e-8
+    if !krylov_ok
+        n_distr = length(distr_guess)
+        lhs = sparse(transition_matrices.Γ') - sparse(I, n_distr, n_distr)
+        lhs[end, :] .= 1.0
+        rhs = zeros(n_distr)
+        rhs[end] = 1.0
+        aux = lhs \ rhs
+    end
 
     # Normalize and reshape to stationary distribution (nb x nk x nh)
     distr = (reshape((aux[:]) ./ sum((aux[:])), size_dims))
