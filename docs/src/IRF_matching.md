@@ -58,7 +58,7 @@ BASEforHANK.Estimation.remap_params!
 BASEforHANK.Estimation.softplus
 ```
 
-### 2a) Update [EstimationSettings](@ref) in `input_parameters.jl`
+### 2a) Update [`EstimationSettings`](@ref) in `input_parameters.jl`
 
 Create or modify an instance of `EstimationSettings` inside `main_irfmatching.jl`. Example:
 

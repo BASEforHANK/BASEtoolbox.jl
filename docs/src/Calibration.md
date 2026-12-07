@@ -75,7 +75,7 @@ m_par = BASEforHANK.SteadyState.run_calibration(
 Details on the solvers can be found within their respective packages. The default solver is `"NelderMead"`.
 
 
-See [BASEforHANK.SteadyState.run_calibration](@ref) for the full signature and parameters. The tutorial below provides practical guidance that complements the API docs.
+See [`BASEforHANK.SteadyState.run_calibration`](@ref) for the full signature and parameters. The tutorial below provides practical guidance that complements the API docs.
 
 ```@docs
 BASEforHANK.SteadyState.run_calibration
